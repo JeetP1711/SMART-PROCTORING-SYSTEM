@@ -1,42 +1,65 @@
-# Smart Proctoring System (Proctoring-as-a-Service)
+# 🛡️ Smart Proctoring System (Proctoring-as-a-Service)
 
-## Project Overview
-The Smart Proctoring System is a full-fledged, AI-powered **Proctoring-as-a-Service (PaaS)** platform designed to enable secure and scalable online examinations. It provides exam monitoring capabilities through **APIs and SDKs**, allowing any educational or assessment platform to easily integrate intelligent proctoring features into their systems.
+## Overview
+The **Smart Proctoring System** is an AI-powered **Proctoring-as-a-Service (PaaS)** platform designed to ensure fairness and security in online examinations. It provides intelligent exam monitoring through **REST APIs and a JavaScript SDK**, enabling seamless integration into any exam or assessment platform.
 
-The platform uses computer vision and audio analysis to monitor candidate behavior during an exam and automatically detects potential cheating activities. It follows a **subscription-based SaaS model**, making it suitable for institutions, startups, and enterprises.
-
----
-
-## Key Objectives
-- Provide AI-based online exam monitoring as a reusable service
-- Enable easy integration via REST APIs and JavaScript SDK
-- Detect and report suspicious activities in real time
-- Ensure privacy, security, and scalability
-- Support subscription and usage-based billing
+The system uses computer vision and audio analysis to automatically detect suspicious behavior during online exams and generate detailed proctoring reports.
 
 ---
 
-## Core Features
-- Secure exam session creation and management
-- Face detection and multiple-person detection
-- Head movement and gaze direction analysis
-- Mobile phone and prohibited object detection
-- Audio-based anomaly detection
-- Automated violation scoring and reporting
-- Admin dashboard for exam and session monitoring
-- API keys and role-based authentication
+## Key Features
+- Secure exam session creation and management  
+- Face detection and multiple-person detection  
+- Head movement and gaze tracking  
+- Mobile phone and prohibited object detection  
+- Audio anomaly detection  
+- Automated violation scoring and reports  
+- API key–based authentication  
+- Subscription and usage-based SaaS model  
 
 ---
 
-## System Architecture
-- **Client Layer:** Exam platforms integrating via SDK or API
-- **API Layer:** Authentication, session management, and billing
-- **AI Engine:** Real-time video and audio analysis using AI models
-- **Data Layer:** Secure storage of sessions, violations, and reports
-- **Dashboard:** Web interface for administrators and institutions
+##  System Architecture
+The platform is built as a modular and scalable SaaS solution consisting of:
+- **Client Layer:** Exam platforms integrating via API or JS SDK  
+- **API Gateway:** Authentication, session handling, and billing  
+- **AI Proctoring Engine:** Real-time video and audio analysis  
+- **Data Layer:** Secure storage of sessions and violations  
+- **Dashboard:** Admin interface for monitoring and analytics  
 
 ---
 
+## Project Flowchart
+
+```mermaid
+flowchart TD
+    A[Client Exam Platform] -->|JS SDK / API| B[Proctoring API Gateway]
+
+    B --> C[Authentication & API Key Validation]
+    C -->|Valid| D[Create Exam Session]
+    C -->|Invalid| X[Reject Request]
+
+    D --> E[Webcam & Audio Capture]
+    E -->|Frames / Stream| F[AI Proctoring Engine]
+
+    F --> G[Face Detection]
+    F --> H[Multiple Person Detection]
+    F --> I[Gaze & Head Movement Analysis]
+    F --> J[Phone / Object Detection]
+    F --> K[Audio Anomaly Detection]
+
+    G --> L[Violation Detection]
+    H --> L
+    I --> L
+    J --> L
+    K --> L
+
+    L --> M[Violation Scoring Engine]
+    M --> N[Store Violations & Scores]
+
+    N --> O[Generate Proctoring Report]
+    O --> P[Admin Dashboard]
+```
 ## Technology Stack
 - **Frontend:** React / Next.js
 - **Backend:** Node.js / FastAPI
